@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Before 2026 ends</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b0719">
+<meta property="og:title" content="Before 2026 ends">
+<meta property="og:description" content="A little something for you">
+<style>
+html,body{height:100%;margin:0}body{display:grid;place-content:center;justify-items:center;background:linear-gradient(#4a0d2c,#a82a4d 65%,#e8705a);color:#fff3e6;font:600 17px/1.5 system-ui,sans-serif;text-align:center}
+svg{width:84px;animation:b 1.2s infinite}@keyframes b{0%,45%,100%{transform:scale(1)}18%{transform:scale(1.14)}}
+i{display:block;width:150px;height:4px;margin-top:26px;border-radius:4px;background:#fff3}u{display:block;height:100%;width:0;border-radius:4px;background:#ffdcb8;transition:width .2s}p{margin:20px 24px 0}
+</style></head><body>
+<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C22 62 10 47 10 31 10 18 19 10 30 10c9 0 16 5 20 13C54 15 61 10 70 10c11 0 20 8 20 21 0 16-12 31-40 53z" fill="#ff5d7c"/></svg><i><u id="p"></u></i><p id="m"></p>
+<script>
+(async()=>{const say=t=>{document.querySelector('i').style.display='none';document.getElementById('m').textContent=t};
+ try{const k=decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9]/g,'');if(!k)return say('Please open the full link you were sent.');
+  const r=await fetch('card.bin');if(!r.ok)throw 0;const n=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)document.getElementById('p').style.width=Math.min(100,got/n*100)+'%'}
+  const a=new Uint8Array(await new Blob(parts).arrayBuffer()),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),key=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);
+  let b;try{b=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))}catch(e){return say('Please open the full link you were sent.')}
+  const L=new DataView(b).getUint32(0,true),man=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,L)));let o=4+L,html='';const urls=[];
+  for(const[f,len,type]of man){const d=new Uint8Array(b,o,len);o+=len;if(!f)html=new TextDecoder().decode(d);else urls.push([f,URL.createObjectURL(new Blob([d],{type}))])}
+  for(const[f,u]of urls)html=html.split(f).join(u);
+  document.open();document.write(html);document.close();
+ }catch(e){say('Could not load. Please check your internet and open the link again.')}})();
+</script></body></html>
